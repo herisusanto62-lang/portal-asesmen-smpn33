@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Pelaksanaan Asesmen — SMP Negeri 33 Surabaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #091326;
+      --navy-900: #0f1f3d;
+      --navy-800: #162e5a;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --surface: #ffffff;
+
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-50: #ecfdf5;
+      --emerald-border: #a7f3d0;
+
+      --blue-600: #1d4ed8;
+      --blue-700: #1e40af;
+      --blue-50: #eff6ff;
+      --blue-border: #bfdbfe;
+
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --amber-border: #fde68a;
+
+      --rose-600: #e11d48;
+      --rose-50: #fff1f2;
+      --rose-border: #fecdd3;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 10px 28px -10px rgba(15, 31, 61, 0.08), 0 2px 6px -1px rgba(15, 31, 61, 0.04);
+      --shadow-modal: 0 25px 60px -15px rgba(9, 19, 38, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(29, 78, 216, 0.07), transparent 42%),
+        radial-gradient(circle at top left, rgba(5, 150, 105, 0.06), transparent 38%),
+        var(--slate-50);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: 0 18px 38px -18px rgba(9, 19, 38, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: -70px;
+      width: 240px;
+      height: 240px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.09), transparent 70%);
+      pointer-events: none;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1;
+    }
+
+    .school-emblem {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      color: var(--navy-900);
+    }
+
+    .school-emblem svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+
+    .school-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 3px;
+    }
+
+    .brand-title {
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--navy-950);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--slate-200);
+      background: var(--surface);
+      color: var(--slate-700);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      background: var(--slate-100);
+      border-color: var(--slate-300);
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-danger-soft {
+      background: var(--rose-50);
+      border-color: var(--rose-border);
+      color: var(--rose-600);
+    }
+
+    .btn-danger-soft:hover {
+      background: #ffe4e6;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Status & Clock Bar */
+    .status-strip {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 31, 61, 0.03);
+    }
+
+    .live-clock {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      font-weight: 500;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--emerald-600);
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.16);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.sim {
+      background: var(--amber-600);
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--slate-700);
+    }
+
+    .sim-controls select,
+    .sim-controls input[type="time"] {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--slate-900);
+      font-size: 0.83rem;
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background: var(--surface);
+      color: var(--slate-900);
+      font-size: 0.88rem;
+      min-width: 170px;
+    }
+
+    .summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+      background: var(--surface);
+      color: var(--slate-700);
+    }
+
+    .pill.emerald {
+      background: var(--emerald-50);
+      border-color: var(--emerald-border);
+      color: var(--emerald-700);
+    }
+
+    .pill.blue {
+      background: var(--blue-50);
+      border-color: var(--blue-border);
+      color: var(--blue-700);
+    }
+
+    /* Barcode Grid (Guru View) */
+    .qr-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 20px;
+    }
+
+    .qr-card {
+      background: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .qr-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--slate-300);
+      box-shadow: 0 16px 32px -12px rgba(15, 31, 61, 0.14);
+    }
+
+    .card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-absensi {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-soal {
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-border);
+    }
+
+    .badge-jadwal {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+      text-transform: none;
+      font-weight: 600;
+    }
+
+    .card-title {
+      width: 100%;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.35;
+    }
+
+    .card-meta {
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .qr-frame {
+      width: 196px;
+      height: 196px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      margin-top: auto;
+      margin-bottom: auto;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .qr-frame canvas,
+    .qr-frame img,
+    .projector-qr canvas,
+    .projector-qr img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .card-schedule-note {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 6px 10px;
+      border-radius: 8px;
+      width: 100%;
+      margin-top: auto;
+      line-height: 1.35;
+    }
+
+    .card-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .card-actions.admin-actions {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .empty-state {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px dashed var(--slate-300);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--slate-500);
+    }
+
+    .empty-state h3 {
+      color: var(--slate-900);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    /* Admin Panel */
+    .admin-panel {
+      margin-top: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .admin-panel.active {
+      display: flex;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header h2 {
+      font-size: 1.18rem;
+      color: var(--navy-950);
+    }
+
+    .panel-header p {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 640px) {
+      .form-field.span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 0.88rem;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .days-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+    }
+
+    .day-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .day-chip input {
+      accent-color: var(--blue-600);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-800);
+    }
+
+    .form-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .status-tayang {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .status-terjadwal-off {
+      background: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-nonaktif {
+      background: var(--rose-50);
+      color: var(--rose-600);
+      border: 1px solid var(--rose-border);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 19, 38, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: var(--shadow-modal);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.left-align {
+      text-align: left;
+      align-items: stretch;
+      max-width: 440px;
+    }
+
+    .projector-qr {
+      width: 276px;
+      height: 276px;
+      padding: 18px;
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .url-box {
+      width: 100%;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px 12px;
+      word-break: break-all;
+      text-align: left;
+    }
+
+    .modal-nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-950);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(9, 19, 38, 0.28);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="school-emblem" aria-label="Emblem SMP Negeri 33 Surabaya">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10L12 5 2 10l10 5 10-5z" />
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+            <path d="M22 10v6" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Portal Pelaksanaan Asesmen</h1>
+          <div class="school-kicker" style="margin-top: 3px; margin-bottom: 0;">SMP Negeri 33 Surabaya</div>
+          <div class="brand-sub">Tampilan QR Code Daftar Hadir &amp; Soal berbasis jadwal kelas tanpa cetak kertas</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="tabGuru" class="btn btn-ghost-light btn-sm" onclick="switchToGuru()">Beranda</button>
+        <button id="tabAdmin" class="btn btn-ghost-light btn-sm" onclick="handleAdminTabClick()">Panel Admin</button>
+        <button id="btnLogoutAdmin" class="btn btn-ghost-light btn-sm" style="display: none;" onclick="logoutAdminSession()">Keluar Admin</button>
+      </div>
+    </header>
+
+    <!-- Clock & Schedule Simulation Strip -->
+    <section class="status-strip" aria-label="Status Waktu & Jadwal">
+      <div class="live-clock">
+        <span id="clockDot" class="pulse-dot"></span>
+        <span id="clockText">Memuat waktu WIB...</span>
+      </div>
+
+      <div class="sim-controls">
+        <span>Jadwal:</span>
+        <select id="simDay" onchange="onSimulationChange()" aria-label="Simulasi Hari">
+          <option value="">Hari Ini (Otomatis)</option>
+          <option value="1">Senin</option>
+          <option value="2">Selasa</option>
+          <option value="3">Rabu</option>
+          <option value="4">Kamis</option>
+          <option value="5">Jumat</option>
+          <option value="6">Sabtu</option>
+          <option value="0">Minggu</option>
+        </select>
+        <input id="simTime" type="time" onchange="onSimulationChange()" title="Kosongkan untuk jam otomatis" aria-label="Simulasi Jam" />
+        <button class="btn btn-sm" onclick="resetSimulation()">Reset Waktu</button>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar" aria-label="Filter Barcode">
+      <div class="filter-group">
+        <select id="filterKelas" onchange="renderAll()" aria-label="Filter Kelas">
+          <option value="ALL">Semua Kelas</option>
+        </select>
+
+        <select id="filterJenis" onchange="renderAll()" aria-label="Filter Jenis">
+          <option value="ALL">Semua Jenis (Absensi &amp; Soal)</option>
+          <option value="Absensi">Daftar Hadir / Absensi</option>
+          <option value="Soal">Soal / Asesmen</option>
+        </select>
+
+        <input id="filterCari" type="search" placeholder="Cari judul atau mapel..." oninput="renderAll()" aria-label="Cari judul atau mapel" />
+        <button type="button" class="btn btn-primary btn-sm" onclick="refreshData(true)">Refresh Data</button>
+      </div>
+
+      <div class="summary-pills">
+        <span id="countTotalTayang" class="pill">0 Tayang</span>
+        <span id="countAbsensi" class="pill emerald">0 Absensi</span>
+        <span id="countSoal" class="pill blue">0 Soal</span>
+      </div>
+    </section>
+
+    <!-- Guru View -->
+    <main id="guruView">
+      <div id="guruGrid" class="qr-grid"></div>
+      <div id="guruEmpty" class="empty-state" style="display: none;">
+        <h3>Belum ada barcode yang tayang saat ini</h3>
+        <p>Periksa filter kelas/jenis, status aktif di Google Sheet, atau jadwal hari &amp; jam berjalan.</p>
+      </div>
+    </main>
+
+    <!-- Admin Panel -->
+    <section id="adminPanel" class="admin-panel" aria-label="Panel Pengelolaan Admin">
+      <!-- Form Tambah / Edit & Jadwal -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 id="formTitle">Tambah Barcode Baru</h2>
+            <p>Atur tautan Google Form, status aktif, serta jadwal tayang berdasarkan hari dan jam</p>
+          </div>
+          <button class="btn btn-sm" onclick="openPinModal(true)">Ganti PIN Admin</button>
+        </div>
+
+        <form id="barcodeForm" onsubmit="submitBarcodeForm(event)">
+          <input type="hidden" id="editRowNumber" value="" />
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fieldId">ID Barcode (Opsional)</label>
+              <input id="fieldId" type="text" placeholder="Otomatis jika kosong (mis. SOAL-7A-02)" />
+            </div>
+
+            <div class="form-field">
+              <label for="fieldKelas">Kelas</label>
+              <input id="fieldKelas" type="text" placeholder="Contoh: 7A, 8B, 9C" required />
+            </div>
+
+            <div class="form-field">
+              <label for="fieldMapel">Mata Pelajaran</label>
+              <input id="fieldMapel" type="text" placeholder="Contoh: Informatika, Matematika" required />
+            </div>
+
+            <div class="form-field">
+              <label for="fieldJenis">Jenis Barcode</label>
+              <select id="fieldJenis" required>
+                <option value="Absensi">Absensi (Daftar Hadir)</option>
+                <option value="Soal">Soal (Asesmen / Latihan)</option>
+              </select>
+            </div>
+
+            <div class="form-field span-2">
+              <label for="fieldJudul">Judul Tampilan Barcode</label>
+              <input id="fieldJudul" type="text" placeholder="Contoh: Daftar Hadir Pertemuan 12 — Kelas 7A" required />
+            </div>
+
+            <div class="form-field span-2">
+              <label for="fieldUrl">Tautan Google Form (URL)</label>
+              <input id="fieldUrl" type="url" placeholder="https://docs.google.com/forms/d/e/.../viewform" required />
+            </div>
+
+            <div class="form-field">
+              <label for="fieldModeJadwal">Mode Jadwal Tayang</label>
+              <select id="fieldModeJadwal" onchange="toggleScheduleFields()">
+                <option value="ALWAYS">Selalu Tayang (Selama Aktif)</option>
+                <option value="SCHEDULED">Terjadwal (Hari &amp; Jam Tertentu)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="fieldJamMulai">Jam Mulai (WIB)</label>
+              <input id="fieldJamMulai" type="time" />
+            </div>
+
+            <div class="form-field">
+              <label for="fieldJamSelesai">Jam Selesai (WIB)</label>
+              <input id="fieldJamSelesai" type="time" />
+            </div>
+
+            <div class="form-field">
+              <label for="fieldCatatan">Catatan</label>
+              <input id="fieldCatatan" type="text" placeholder="Catatan singkat untuk guru" />
+            </div>
+
+            <div class="form-field span-2" id="daysContainer">
+              <label>Hari Tayang (Kosongkan jika berlaku semua hari)</label>
+              <div class="days-picker">
+                <label class="day-chip"><input type="checkbox" name="hari" value="1" /> Senin</label>
+                <label class="day-chip"><input type="checkbox" name="hari" value="2" /> Selasa</label>
+                <label class="day-chip"><input type="checkbox" name="hari" value="3" /> Rabu</label>
+                <label class="day-chip"><input type="checkbox" name="hari" value="4" /> Kamis</label>
+                <label class="day-chip"><input type="checkbox" name="hari" value="5" /> Jumat</label>
+                <label class="day-chip"><input type="checkbox" name="hari" value="6" /> Sabtu</label>
+                <label class="day-chip"><input type="checkbox" name="hari" value="0" /> Minggu</label>
+              </div>
+            </div>
+
+            <div class="form-field span-2">
+              <label class="toggle-row">
+                <input id="fieldAktif" type="checkbox" checked />
+                <span>Aktifkan barcode ini (jika dicentang, tetap mengikuti aturan jadwal jika mode Terjadwal)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="btnSubmitForm" type="submit" class="btn btn-primary">Simpan ke Google Sheet</button>
+            <button type="button" class="btn" onclick="resetForm()">Bersihkan Form</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabel Semua Data Barcode -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2>Daftar Seluruh Barcode &amp; Jadwal</h2>
+            <p>Menampilkan semua data di sheet <strong>Kelas</strong> beserta status evaluasi jadwal saat ini</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelas &amp; Mapel</th>
+                <th>Jenis</th>
+                <th>Judul Barcode</th>
+                <th>Jadwal Tayang</th>
+                <th>Status Saat Ini</th>
+                <th>Aksi Admin</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Layar Besar (Proyektor) -->
+  <div id="projectorModal" class="modal-backdrop" onclick="closeProjectorModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <span id="projBadge" class="badge badge-absensi">Absensi</span>
+      <h2 id="projTitle" style="font-size: 1.35rem; color: var(--navy-950);">Judul Barcode</h2>
+      <div id="projMeta" style="font-size: 0.9rem; color: var(--slate-500);">Kelas • Mapel</div>
+      <div id="projQr" class="projector-qr"></div>
+      <div id="projUrl" class="url-box"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; width: 100%; justify-content: center;">
+        <button class="btn btn-emerald btn-sm" onclick="copyProjectorUrl()">Salin Tautan</button>
+        <a id="projOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Formulir</a>
+        <button class="btn btn-sm" onclick="closeProjectorModal()">Tutup</button>
+      </div>
+      <div class="modal-nav">
+        <button class="btn btn-sm" onclick="stepProjector(-1)">&larr; Sebelumnya</button>
+        <span id="projCounter" style="font-size: 0.82rem; color: var(--slate-500); align-self: center;">1 / 1</span>
+        <button class="btn btn-sm" onclick="stepProjector(1)">Berikutnya &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login / Ganti PIN Admin -->
+  <div id="pinModal" class="modal-backdrop" onclick="closePinModal(event)">
+    <div class="modal-card left-align" onclick="event.stopPropagation()">
+      <h3 id="pinModalTitle" style="font-size: 1.2rem; color: var(--navy-950);">Login Admin</h3>
+      <p id="pinModalDesc" style="font-size: 0.86rem; color: var(--slate-500);">
+        Masukkan PIN Admin untuk menambah, mengedit, dan mengatur jadwal barcode.
+      </p>
+
+      <div id="loginPinSection" class="form-field">
+        <label for="inputPin">PIN Admin</label>
+        <input id="inputPin" type="password" placeholder="Masukkan PIN Admin" onkeydown="if(event.key==='Enter') submitPinAction()" />
+      </div>
+
+      <div id="changePinSection" style="display: none; flex-direction: column; gap: 12px;">
+        <div class="form-field">
+          <label for="oldPinInput">PIN Saat Ini</label>
+          <input id="oldPinInput" type="password" placeholder="PIN lama" />
+        </div>
+        <div class="form-field">
+          <label for="newPinInput">PIN Baru (minimal 4 karakter)</label>
+          <input id="newPinInput" type="password" placeholder="PIN baru" />
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+        <button class="btn btn-sm" onclick="closePinModal()">Batal</button>
+        <button class="btn btn-primary btn-sm" onclick="submitPinAction()">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const HARI_NAMA = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const LOCAL_STORAGE_KEY = 'SMPN33_ASESMEN_BARCODE_V1';
+    const LOCAL_PIN_KEY = 'SMPN33_ASESMEN_ADMIN_PIN_V1';
+    const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+
+    const DEFAULT_ITEMS = [
+      {
+        rowNumber: 2,
+        id: 'ABS-7A-01',
+        kelas: '7A',
+        mapel: 'Informatika',
+        jenis: 'Absensi',
+        judul: 'Daftar Hadir KBM — Informatika 7A',
+        url: 'https://docs.google.com/forms/d/e/1FAIpQLSe_smpn33_absensi_7a/viewform',
+        aktif: true,
+        modeJadwal: 'ALWAYS',
+        hariList: [],
+        jamMulai: '',
+        jamSelesai: '',
+        catatan: 'Scan sebelum pembelajaran dimulai'
+      },
+      {
+        rowNumber: 3,
+        id: 'SOAL-7A-01',
+        kelas: '7A',
+        mapel: 'Informatika',
+        jenis: 'Soal',
+        judul: 'Asesmen Formatif — Berpikir Komputasional',
+        url: 'https://docs.google.com/forms/d/e/1FAIpQLSe_smpn33_soal_7a/viewform',
+        aktif: true,
+        modeJadwal: 'ALWAYS',
+        hariList: [],
+        jamMulai: '',
+        jamSelesai: '',
+        catatan: 'Latihan terstruktur di kelas'
+      },
+      {
+        rowNumber: 4,
+        id: 'ABS-8B-01',
+        kelas: '8B',
+        mapel: 'Matematika',
+        jenis: 'Absensi',
+        judul: 'Presensi Kelas — Matematika 8B',
+        url: 'https://docs.google.com/forms/d/e/1FAIpQLSe_smpn33_absensi_8b/viewform',
+        aktif: true,
+        modeJadwal: 'ALWAYS',
+        hariList: [],
+        jamMulai: '',
+        jamSelesai: '',
+        catatan: 'Wajib diisi seluruh siswa'
+      },
+      {
+        rowNumber: 5,
+        id: 'SOAL-9C-01',
+        kelas: '9C',
+        mapel: 'Bahasa Indonesia',
+        jenis: 'Soal',
+        judul: 'Latihan Soal — Teks Argumentasi',
+        url: 'https://docs.google.com/forms/d/e/1FAIpQLSe_smpn33_soal_9c/viewform',
+        aktif: true,
+        modeJadwal: 'ALWAYS',
+        hariList: [],
+        jamMulai: '',
+        jamSelesai: '',
+        catatan: 'Siap dipindai saat KBM'
+      }
+    ];
+
+    let allItems = [];
+    let visibleItems = [];
+    let adminToken = '';
+    let isChangePinMode = false;
+    let currentProjectorIndex = 0;
+
+    // Show status toast message
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // Copy text safely using execCommand fallback for sandboxed iframes
+    function copyTextToClipboard(text, successMsg) {
+      const value = String(text || '');
+      if (!value) {
+        showToast('Tidak ada teks untuk disalin');
+        return;
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Berhasil disalin ke clipboard');
+      } catch (err) {
+        showToast('Gagal menyalin ke clipboard');
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    // Resolve active day & time (real clock or simulation override)
+    function getActiveClockInfo() {
+      const now = new Date();
+      const realDay = now.getDay();
+      const realHours = String(now.getHours()).padStart(2, '0');
+      const realMinutes = String(now.getMinutes()).padStart(2, '0');
+      const realTime = `${realHours}:${realMinutes}`;
+
+      const simDayVal = document.getElementById('simDay').value;
+      const simTimeVal = document.getElementById('simTime').value;
+
+      const isSim = simDayVal !== '' || simTimeVal !== '';
+      const day = simDayVal !== '' ? Number(simDayVal) : realDay;
+      const time = simTimeVal !== '' ? simTimeVal : realTime;
+
+      return {
+        day,
+        time,
+        isSim,
+        label: `${HARI_NAMA[day]}, ${time} WIB${isSim ? ' (Mode Uji Jadwal)' : ''}`
+      };
+    }
+
+    function updateClockBanner() {
+      const info = getActiveClockInfo();
+      const dot = document.getElementById('clockDot');
+      const txt = document.getElementById('clockText');
+      txt.textContent = info.label;
+      dot.classList.toggle('sim', info.isSim);
+    }
+
+    // Evaluate whether an item should be shown at given day and HH:MM time
+    function evaluateSchedule(item, day, time) {
+      if (!item.aktif) {
+        return { isVisibleNow: false, scheduleStatus: 'Nonaktif' };
+      }
+      if (item.modeJadwal !== 'SCHEDULED') {
+        return { isVisibleNow: true, scheduleStatus: 'Tayang (Selalu Aktif)' };
+      }
+      const hariList = Array.isArray(item.hariList) ? item.hariList.map(Number) : [];
+      if (hariList.length > 0 && !hariList.includes(Number(day))) {
+        return { isVisibleNow: false, scheduleStatus: 'Di Luar Hari Jadwal' };
+      }
+      if (item.jamMulai && time < item.jamMulai) {
+        return { isVisibleNow: false, scheduleStatus: `Belum Mulai (${item.jamMulai} WIB)` };
+      }
+      if (item.jamSelesai && time > item.jamSelesai) {
+        return { isVisibleNow: false, scheduleStatus: `Sudah Berakhir (${item.jamSelesai} WIB)` };
+      }
+      return { isVisibleNow: true, scheduleStatus: 'Tayang Sesuai Jadwal' };
+    }
+
+    function formatScheduleDescription(item) {
+      if (item.modeJadwal !== 'SCHEDULED') {
+        return 'Jadwal: Selalu tayang selama status Aktif';
+      }
+      const hariList = Array.isArray(item.hariList) ? item.hariList.map(Number) : [];
+      const hariLabel = hariList.length > 0
+        ? hariList.map(d => HARI_NAMA[d] || d).join(', ')
+        : 'Semua Hari';
+      const jamLabel = (item.jamMulai || item.jamSelesai)
+        ? `${item.jamMulai || '00:00'} – ${item.jamSelesai || '23:59'} WIB`
+        : 'Sepanjang Hari';
+      return `${hariLabel} • ${jamLabel}`;
+    }
+
+    // Local storage persistence
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(DEFAULT_ITEMS));
+          return DEFAULT_ITEMS.slice();
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : DEFAULT_ITEMS.slice();
+      } catch (err) {
+        return DEFAULT_ITEMS.slice();
+      }
+    }
+
+    function saveLocalData(arr) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(arr));
+      } catch (err) {
+        showToast('Tidak dapat menyimpan ke localStorage');
+      }
+    }
+
+    function getStoredPin() {
+      try {
+        return localStorage.getItem(LOCAL_PIN_KEY) || '123456';
+      } catch (err) {
+        return '123456';
+      }
+    }
+
+    function setStoredPin(newPin) {
+      try {
+        localStorage.setItem(LOCAL_PIN_KEY, newPin);
+      } catch (err) {
+        showToast('Gagal menyimpan PIN baru');
+      }
+    }
+
+    // Refresh barcode data from GAS or local storage
+    function refreshData(showNotification) {
+      updateClockBanner();
+      const clock = getActiveClockInfo();
+
+      if (IS_GAS) {
+        google.script.run
+          .withSuccessHandler(response => {
+            const list = (response && response.items) ? response.items : [];
+            allItems = list.map((item, idx) => {
+              const evalRes = evaluateSchedule(item, clock.day, clock.time);
+              return {
+                ...item,
+                rowNumber: item.rowNumber || (idx + 2),
+                isVisibleNow: typeof item.isVisibleNow === 'boolean' ? item.isVisibleNow : evalRes.isVisibleNow,
+                scheduleStatus: item.scheduleStatus || evalRes.scheduleStatus
+              };
+            });
+            populateClassFilter();
+            renderAll();
+            if (showNotification) showToast('Data barcode diperbarui dari Google Sheet');
+          })
+          .withFailureHandler(err => {
+            showToast((err && err.message) || 'Gagal memuat data dari Google Sheet');
+          })
+          .getBarcodeItems(clock.day, clock.time);
+      } else {
+        const rawList = loadLocalData();
+        allItems = rawList.map((item, idx) => {
+          const evalRes = evaluateSchedule(item, clock.day, clock.time);
+          return {
+            ...item,
+            rowNumber: item.rowNumber || (idx + 2),
+            isVisibleNow: evalRes.isVisibleNow,
+            scheduleStatus: evalRes.scheduleStatus
+          };
+        });
+        populateClassFilter();
+        renderAll();
+        if (showNotification) showToast('Data barcode diperbarui');
+      }
+    }
+
+    function onSimulationChange() {
+      refreshData(false);
+    }
+
+    function resetSimulation() {
+      document.getElementById('simDay').value = '';
+      document.getElementById('simTime').value = '';
+      refreshData(false);
+      showToast('Kembali ke waktu otomatis WIB');
+    }
+
+    function populateClassFilter() {
+      const select = document.getElementById('filterKelas');
+      const previous = select.value;
+      const classes = [...new Set(
+        allItems
+          .map(it => String(it.kelas || '').trim())
+          .filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+
+      select.innerHTML = '<option value="ALL">Semua Kelas</option>';
+      classes.forEach(cls => {
+        const opt = document.createElement('option');
+        opt.value = cls;
+        opt.textContent = `Kelas ${cls}`;
+        select.appendChild(opt);
+      });
+
+      if ([...select.options].some(o => o.value === previous)) {
+        select.value = previous;
+      }
+    }
+
+    function renderAll() {
+      renderGuruGrid();
+      renderAdminTable();
+    }
+
+    // Render Guru barcode grid with exact QR dimensions (164x164)
+    function renderGuruGrid() {
+      const selectedClass = document.getElementById('filterKelas').value;
+      const selectedType = document.getElementById('filterJenis').value;
+      const keyword = document.getElementById('filterCari').value.trim().toLowerCase();
+
+      visibleItems = allItems.filter(item => {
+        if (!item.isVisibleNow) return false;
+        if (selectedClass !== 'ALL' && String(item.kelas || '').trim() !== selectedClass) return false;
+        if (selectedType !== 'ALL' && String(item.jenis || '').toLowerCase() !== selectedType.toLowerCase()) return false;
+        if (keyword) {
+          const haystack = `${item.judul || ''} ${item.mapel || ''} ${item.kelas || ''} ${item.catatan || ''}`.toLowerCase();
+          if (!haystack.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      const absensiCount = visibleItems.filter(it => String(it.jenis || '').toLowerCase() === 'absensi').length;
+      const soalCount = visibleItems.filter(it => String(it.jenis || '').toLowerCase() === 'soal').length;
+
+      document.getElementById('countTotalTayang').textContent = `${visibleItems.length} Tayang`;
+      document.getElementById('countAbsensi').textContent = `${absensiCount} Absensi`;
+      document.getElementById('countSoal').textContent = `${soalCount} Soal`;
+
+      const grid = document.getElementById('guruGrid');
+      const empty = document.getElementById('guruEmpty');
+      grid.innerHTML = '';
+
+      if (visibleItems.length === 0) {
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      visibleItems.forEach((item, index) => {
+        const isSoal = String(item.jenis || '').toLowerCase() === 'soal';
+        const qrTargetId = `qr-card-code-${index}`;
+
+        const card = document.createElement('article');
+        card.className = 'qr-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="badge ${isSoal ? 'badge-soal' : 'badge-absensi'}">${escapeHtml(item.jenis || 'Absensi')}</span>
+            <span class="badge badge-jadwal">${escapeHtml(item.kelas ? 'Kelas ' + item.kelas : 'Umum')}</span>
+          </div>
+
+          <h3 class="card-title">${escapeHtml(item.judul)}</h3>
+          <div class="card-meta">${escapeHtml(item.mapel || 'Mata Pelajaran')}${item.catatan ? ' • ' + escapeHtml(item.catatan) : ''}</div>
+
+          <div class="qr-frame" aria-label="QR Code ${escapeHtml(item.judul)}">
+            <div id="${qrTargetId}"></div>
+          </div>
+
+          <div class="card-schedule-note">${escapeHtml(formatScheduleDescription(item))}</div>
+
+          <div class="card-actions ${isAdminLoggedIn() ? 'admin-actions' : ''}">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openProjectorModal(${index})">Layar Besar</button>
+            ${isAdminLoggedIn() ? `<a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Buka Form</a>` : ''}
+          </div>
+        `;
+        grid.appendChild(card);
+
+        const qrContainer = document.getElementById(qrTargetId);
+        if (qrContainer && typeof QRCode !== 'undefined') {
+          try {
+            new QRCode(qrContainer, {
+              text: String(item.url || ''),
+              width: 164,
+              height: 164,
+              colorDark: '#091326',
+              colorLight: '#ffffff',
+              correctLevel: QRCode.CorrectLevel.M
+            });
+          } catch (err) {
+            qrContainer.textContent = 'QR Error';
+          }
+        }
+      });
+    }
+    // View navigation between Guru (Beranda) and Admin
+    function switchToGuru() {
+      document.getElementById('adminPanel').classList.remove('active');
+      document.getElementById('guruView').style.display = 'block';
+      document.querySelector('.filter-bar').style.display = 'flex';
+      document.getElementById('tabGuru').classList.add('active');
+      document.getElementById('tabAdmin').classList.remove('active');
+      document.getElementById('tabAdmin').style.display = 'inline-flex';
+      if (adminToken) {
+        document.getElementById('btnLogoutAdmin').style.display = 'inline-flex';
+      }
+      renderGuruGrid();
+    }
+
+    function showAdminPanel() {
+      document.getElementById('guruView').style.display = 'none';
+      document.querySelector('.filter-bar').style.display = 'none';
+      document.getElementById('adminPanel').classList.add('active');
+      document.getElementById('tabGuru').classList.remove('active');
+      document.getElementById('tabAdmin').classList.add('active');
+      document.getElementById('tabAdmin').style.display = 'none';
+      document.getElementById('btnLogoutAdmin').style.display = 'inline-flex';
+      syncProjectorAdminControls();
+      renderAll();
+    }
+
+    function isAdminLoggedIn() {
+      return Boolean(adminToken);
+    }
+
+    function syncProjectorAdminControls() {
+      const openLinkBtn = document.getElementById('projOpenLink');
+      if (!openLinkBtn) return;
+      openLinkBtn.style.display = isAdminLoggedIn() ? 'inline-flex' : 'none';
+    }
+
+    function handleAdminTabClick() {
+      if (adminToken) {
+        showAdminPanel();
+        return;
+      }
+      openPinModal(false);
+    }
+
+    function logoutAdminSession() {
+      if (IS_GAS && adminToken) {
+        try {
+          google.script.run.logoutAdmin(adminToken);
+        } catch (err) {
+          // Ignore logout failure
+        }
+      }
+      adminToken = '';
+      document.getElementById('btnLogoutAdmin').style.display = 'none';
+      syncProjectorAdminControls();
+      switchToGuru();
+      showToast('Sesi Admin telah ditutup');
+    }
+
+    function isAdminLoggedIn() {
+      return Boolean(adminToken);
+    }
+
+    function syncProjectorAdminControls() {
+      const openLinkBtn = document.getElementById('projOpenLink');
+      if (!openLinkBtn) return;
+      openLinkBtn.style.display = isAdminLoggedIn() ? 'inline-flex' : 'none';
+    }
+
+    function handleAdminTabClick() {
+      if (adminToken) {
+        showAdminPanel();
+        return;
+      }
+      openPinModal(false);
+    }
+
+    function logoutAdminSession() {
+      if (IS_GAS && adminToken) {
+        try {
+          google.script.run.logoutAdmin(adminToken);
+        } catch (err) {
+          // Ignore logout failure
+        }
+      }
+      adminToken = '';
+      document.getElementById('btnLogoutAdmin').style.display = 'none';
+      switchToGuru();
+      showToast('Sesi Admin telah ditutup');
+    }
+
+    // PIN authentication and PIN change modal
+    function openPinModal(changeMode) {
+      isChangePinMode = Boolean(changeMode);
+      document.getElementById('inputPin').value = '';
+      document.getElementById('oldPinInput').value = '';
+      document.getElementById('newPinInput').value = '';
+
+      if (isChangePinMode) {
+        document.getElementById('pinModalTitle').textContent = 'Ganti PIN Admin';
+        document.getElementById('pinModalDesc').textContent = 'Masukkan PIN saat ini dan tentukan PIN baru minimal 4 karakter.';
+        document.getElementById('loginPinSection').style.display = 'none';
+        document.getElementById('changePinSection').style.display = 'flex';
+      } else {
+        document.getElementById('pinModalTitle').textContent = 'Login Admin';
+        document.getElementById('pinModalDesc').textContent = 'Masukkan PIN Admin untuk menambah, mengedit, dan mengatur jadwal barcode.';
+        document.getElementById('loginPinSection').style.display = 'flex';
+        document.getElementById('changePinSection').style.display = 'none';
+      }
+
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => {
+        if (isChangePinMode) {
+          document.getElementById('oldPinInput').focus();
+        } else {
+          document.getElementById('inputPin').focus();
+        }
+      }, 60);
+    }
+
+    function closePinModal(event) {
+      if (!event || event.target.id === 'pinModal') {
+        document.getElementById('pinModal').classList.remove('open');
+      }
+    }
+
+    function submitPinAction() {
+      if (isChangePinMode) {
+        const oldPin = document.getElementById('oldPinInput').value.trim();
+        const newPin = document.getElementById('newPinInput').value.trim();
+
+        if (newPin.length < 4) {
+          showToast('PIN baru minimal 4 karakter');
+          return;
+        }
+
+        if (IS_GAS) {
+          google.script.run
+            .withSuccessHandler(res => {
+              if (res && res.ok) {
+                document.getElementById('pinModal').classList.remove('open');
+                showToast('PIN Admin berhasil diperbarui');
+              } else {
+                showToast((res && res.message) || 'PIN saat ini salah');
+              }
+            })
+            .withFailureHandler(err => showToast((err && err.message) || 'Gagal mengganti PIN'))
+            .changeAdminPin(adminToken, oldPin, newPin);
+        } else {
+          if (oldPin !== getStoredPin()) {
+            showToast('PIN saat ini salah');
+            return;
+          }
+          setStoredPin(newPin);
+          document.getElementById('pinModal').classList.remove('open');
+          showToast('PIN Admin berhasil diperbarui');
+        }
+        return;
+      }
+
+      const pinInput = document.getElementById('inputPin').value.trim();
+      if (!pinInput) {
+        showToast('Silakan masukkan PIN Admin');
+        return;
+      }
+
+      if (IS_GAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            if (res && res.ok) {
+              adminToken = res.token || 'GAS_ADMIN_SESSION';
+              document.getElementById('pinModal').classList.remove('open');
+              showAdminPanel();
+              showToast('Berhasil masuk ke Panel Admin');
+            } else {
+              showToast((res && res.message) || 'PIN Admin tidak sesuai');
+            }
+          })
+          .withFailureHandler(err => showToast((err && err.message) || 'Gagal verifikasi PIN'))
+          .loginAdmin(pinInput);
+      } else {
+        if (pinInput === getStoredPin()) {
+          adminToken = 'LOCAL_ADMIN_SESSION';
+          document.getElementById('pinModal').classList.remove('open');
+          showAdminPanel();
+          showToast('Berhasil masuk ke Panel Admin');
+        } else {
+          showToast('PIN Admin salah (bawaan: 123456)');
+        }
+      }
+    }
+
+    // Form helpers for ALWAYS vs SCHEDULED mode
+    function toggleScheduleFields() {
+      const mode = document.getElementById('fieldModeJadwal').value;
+      const isScheduled = mode === 'SCHEDULED';
+      document.getElementById('daysContainer').style.opacity = isScheduled ? '1' : '0.5';
+      document.getElementById('fieldJamMulai').disabled = !isScheduled;
+      document.getElementById('fieldJamSelesai').disabled = !isScheduled;
+      document.querySelectorAll('input[name="hari"]').forEach(cb => {
+        cb.disabled = !isScheduled;
+      });
+    }
+
+    function resetForm() {
+      document.getElementById('editRowNumber').value = '';
+      document.getElementById('formTitle').textContent = 'Tambah Barcode Baru';
+      document.getElementById('btnSubmitForm').textContent = 'Simpan ke Google Sheet';
+      document.getElementById('barcodeForm').reset();
+      document.getElementById('fieldAktif').checked = true;
+      document.getElementById('fieldModeJadwal').value = 'ALWAYS';
+      toggleScheduleFields();
+    }
+
+    function collectFormPayload() {
+      const hariList = Array.from(document.querySelectorAll('input[name="hari"]:checked')).map(cb => Number(cb.value));
+      const jenis = document.getElementById('fieldJenis').value;
+      const kelas = document.getElementById('fieldKelas').value.trim();
+      const customId = document.getElementById('fieldId').value.trim();
+      const prefix = jenis === 'Soal' ? 'SOAL' : 'ABS';
+      const clsCode = (kelas || 'GEN').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const autoId = `${prefix}-${clsCode}-${String(Date.now()).slice(-4)}`;
+
+      return {
+        rowNumber: Number(document.getElementById('editRowNumber').value) || 0,
+        id: customId || autoId,
+        kelas,
+        mapel: document.getElementById('fieldMapel').value.trim(),
+        jenis,
+        judul: document.getElementById('fieldJudul').value.trim(),
+        url: document.getElementById('fieldUrl').value.trim(),
+        aktif: document.getElementById('fieldAktif').checked,
+        modeJadwal: document.getElementById('fieldModeJadwal').value,
+        hariList,
+        jamMulai: document.getElementById('fieldJamMulai').value,
+        jamSelesai: document.getElementById('fieldJamSelesai').value,
+        catatan: document.getElementById('fieldCatatan').value.trim()
+      };
+    }
+
+    function submitBarcodeForm(event) {
+      event.preventDefault();
+      const payload = collectFormPayload();
+
+      if (!/^https?:\/\/.+/i.test(payload.url)) {
+        showToast('Tautan harus diawali http:// atau https://');
+        return;
+      }
+
+      if (IS_GAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            showToast((res && res.message) || 'Barcode berhasil disimpan ke Google Sheet');
+            resetForm();
+            refreshData(false);
+          })
+          .withFailureHandler(err => showToast((err && err.message) || 'Gagal menyimpan barcode'))
+          .saveBarcodeItem(adminToken, payload);
+      } else {
+        const list = loadLocalData();
+        if (payload.rowNumber) {
+          const idx = list.findIndex(item => Number(item.rowNumber) === Number(payload.rowNumber));
+          if (idx !== -1) {
+            list[idx] = { ...list[idx], ...payload };
+          }
+        } else {
+          const maxRow = list.reduce((max, item) => Math.max(max, Number(item.rowNumber) || 1), 1);
+          list.push({ ...payload, rowNumber: maxRow + 1 });
+        }
+        saveLocalData(list);
+        resetForm();
+        refreshData(false);
+        showToast('Barcode tersimpan');
+      }
+    }
+
+    function startEditItem(rowNumber) {
+      const target = allItems.find(item => Number(item.rowNumber) === Number(rowNumber));
+      if (!target) return;
+
+      document.getElementById('editRowNumber').value = target.rowNumber;
+      document.getElementById('formTitle').textContent = `Edit Barcode — ${target.judul}`;
+      document.getElementById('btnSubmitForm').textContent = 'Perbarui Barcode';
+      document.getElementById('fieldId').value = target.id || '';
+      document.getElementById('fieldKelas').value = target.kelas || '';
+      document.getElementById('fieldMapel').value = target.mapel || '';
+      document.getElementById('fieldJenis').value = target.jenis === 'Soal' ? 'Soal' : 'Absensi';
+      document.getElementById('fieldJudul').value = target.judul || '';
+      document.getElementById('fieldUrl').value = target.url || '';
+      document.getElementById('fieldModeJadwal').value = target.modeJadwal === 'SCHEDULED' ? 'SCHEDULED' : 'ALWAYS';
+      document.getElementById('fieldJamMulai').value = target.jamMulai || '';
+      document.getElementById('fieldJamSelesai').value = target.jamSelesai || '';
+      document.getElementById('fieldCatatan').value = target.catatan || '';
+      document.getElementById('fieldAktif').checked = Boolean(target.aktif);
+
+      const selectedDays = new Set((Array.isArray(target.hariList) ? target.hariList : []).map(Number));
+      document.querySelectorAll('input[name="hari"]').forEach(cb => {
+        cb.checked = selectedDays.has(Number(cb.value));
+      });
+
+      toggleScheduleFields();
+      showAdminPanel();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleItemActive(rowNumber, nextActive) {
+      if (IS_GAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            showToast((res && res.message) || 'Status aktif diperbarui');
+            refreshData(false);
+          })
+          .withFailureHandler(err => showToast((err && err.message) || 'Gagal mengubah status'))
+          .toggleBarcodeActive(adminToken, rowNumber, nextActive);
+      } else {
+        const updated = loadLocalData().map(item =>
+          Number(item.rowNumber) === Number(rowNumber) ? { ...item, aktif: Boolean(nextActive) } : item
+        );
+        saveLocalData(updated);
+        refreshData(false);
+        showToast(nextActive ? 'Barcode diaktifkan' : 'Barcode dinonaktifkan');
+      }
+    }
+
+    function deleteItemRow(rowNumber, title) {
+      if (IS_GAS) {
+        google.script.run
+          .withSuccessHandler(res => {
+            showToast((res && res.message) || 'Barcode dihapus');
+            refreshData(false);
+          })
+          .withFailureHandler(err => showToast((err && err.message) || 'Gagal menghapus barcode'))
+          .deleteBarcodeItem(adminToken, rowNumber);
+      } else {
+        const filtered = loadLocalData().filter(item => Number(item.rowNumber) !== Number(rowNumber));
+        saveLocalData(filtered);
+        refreshData(false);
+        showToast(`Barcode "${title}" dihapus`);
+      }
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '';
+
+      if (allItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--slate-500); padding:20px;">Belum ada data barcode.</td></tr>';
+        return;
+      }
+
+      allItems.forEach(item => {
+        const isSoal = String(item.jenis || '').toLowerCase() === 'soal';
+        let statusClass = 'status-nonaktif';
+        let statusLabel = item.scheduleStatus || 'Nonaktif';
+
+        if (item.isVisibleNow) {
+          statusClass = 'status-tayang';
+        } else if (item.aktif) {
+          statusClass = 'status-terjadwal-off';
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <strong>${escapeHtml(item.kelas ? 'Kelas ' + item.kelas : '-')}</strong><br />
+            <span style="color:var(--slate-500); font-size:0.78rem;">${escapeHtml(item.mapel || '-')}</span>
+          </td>
+          <td>
+            <span class="badge ${isSoal ? 'badge-soal' : 'badge-absensi'}">${escapeHtml(item.jenis || 'Absensi')}</span>
+          </td>
+          <td>
+            <strong>${escapeHtml(item.judul)}</strong><br />
+            <span style="color:var(--slate-500); font-size:0.76rem;">${escapeHtml(item.id || '')}</span>
+          </td>
+          <td>${escapeHtml(formatScheduleDescription(item))}</td>
+          <td><span class="status-pill ${statusClass}">${escapeHtml(statusLabel)}</span></td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="btn btn-sm" onclick="startEditItem(${item.rowNumber})">Edit</button>
+              <button type="button" class="btn btn-sm" onclick="toggleItemActive(${item.rowNumber}, ${!item.aktif})">${item.aktif ? 'Nonaktif' : 'Aktifkan'}</button>
+              <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteItemRow(${item.rowNumber}, '${escapeJs(item.judul)}')">Hapus</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Projector Modal with 240x240 QR code
+    function openProjectorModal(index) {
+      if (!visibleItems[index]) return;
+      currentProjectorIndex = index;
+      syncProjectorAdminControls();
+      renderProjectorContent();
+      document.getElementById('projectorModal').classList.add('open');
+    }
+
+    function renderProjectorContent() {
+      const item = visibleItems[currentProjectorIndex];
+      if (!item) return;
+
+      const isSoal = String(item.jenis || '').toLowerCase() === 'soal';
+      const badge = document.getElementById('projBadge');
+      badge.className = `badge ${isSoal ? 'badge-soal' : 'badge-absensi'}`;
+      badge.textContent = item.jenis || 'Absensi';
+
+      document.getElementById('projTitle').textContent = item.judul;
+      document.getElementById('projMeta').textContent = `${item.kelas ? 'Kelas ' + item.kelas : 'Umum'} • ${item.mapel || 'Mata Pelajaran'}`;
+      document.getElementById('projUrl').textContent = item.url;
+      document.getElementById('projOpenLink').href = item.url;
+      syncProjectorAdminControls();
+      document.getElementById('projCounter').textContent = `${currentProjectorIndex + 1} / ${visibleItems.length}`;
+
+      const qrBox = document.getElementById('projQr');
+      qrBox.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(qrBox, {
+            text: String(item.url || ''),
+            width: 240,
+            height: 240,
+            colorDark: '#091326',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        } catch (err) {
+          qrBox.textContent = 'QR Error';
+        }
+      }
+    }
+
+    function stepProjector(delta) {
+      if (visibleItems.length === 0) return;
+      currentProjectorIndex = (currentProjectorIndex + delta + visibleItems.length) % visibleItems.length;
+      renderProjectorContent();
+    }
+
+    function copyProjectorUrl() {
+      const urlText = document.getElementById('projUrl').textContent;
+      copyTextToClipboard(urlText, 'Tautan formulir disalin');
+    }
+
+    function closeProjectorModal(event) {
+      if (!event || event.target.id === 'projectorModal') {
+        document.getElementById('projectorModal').classList.remove('open');
+      }
+    }
+
+    // String escaping helpers
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, match => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[match]));
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    function escapeJs(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', () => {
+      switchToGuru();
+      syncProjectorAdminControls();
+      toggleScheduleFields();
+      refreshData(false);
+
+      setInterval(() => {
+        const info = getActiveClockInfo();
+        if (!info.isSim) {
+          refreshData(false);
+        } else {
+          updateClockBanner();
+        }
+      }, 30000);
+    });
+  </script>
+</body>
+</html>
